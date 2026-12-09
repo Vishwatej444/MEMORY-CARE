@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MemoryCare</title>
+<meta name="claude:search" content="MemoryCare is a memory-care app for a person with memory loss and their caregiver. It shows family photos with names and voice introductions, personal memories and photo albums, medicine and daily routine reminders, an emergency call and share-location screen, and a PIN-protected caregiver dashboard that manages information and tracks completed activities. Large, high-contrast text.">
+<meta name="theme-color" content="#1F4E79">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:wght@600&display=swap">
+<style>
+:root{--bg:#EEF3F6;--sf:#fff;--ink:#14212B;--mu:#4D6070;--br:#1F4E79;--bi:#fff;--sun:#F2B84B;--ln:#C9D6DF;--ok:#2E7D5B;--red:#B3261E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A23;--sf:#182733;--ink:#EAF1F6;--mu:#9FB3C2;--br:#8EC1EE;--bi:#0F1A23;--ln:#2C4152;--ok:#6CCB9F;--red:#FF8A80}}
+:root[data-theme="dark"]{--bg:#0F1A23;--sf:#182733;--ink:#EAF1F6;--mu:#9FB3C2;--br:#8EC1EE;--bi:#0F1A23;--ln:#2C4152;--ok:#6CCB9F;--red:#FF8A80}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto;padding:18px}
+h1{font-size:32px;line-height:1.15;margin:6px 0 2px}h2{font-size:23px;margin:24px 0 10px}h3{font-size:19px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:17px}
+form,.card{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:10px}
+form{display:grid;gap:8px}
+label{font-weight:700;font-size:17px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ln);border-radius:10px;padding:11px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button,.btn{font:700 18px inherit;font-family:inherit;background:var(--br);color:var(--bi);border:0;border-radius:12px;padding:12px 16px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.g{background:transparent;color:var(--mu);border:2px solid var(--ln);min-height:42px;padding:6px 12px;font-size:16px}
+.ok{background:var(--ok);color:var(--bi)}
+.sos{background:var(--red);color:#fff;width:100%;min-height:96px;font-size:28px;border-radius:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fam{padding:0;overflow:hidden;text-align:left;display:block;width:100%;color:var(--ink);background:var(--sf);border:2px solid var(--ln);border-radius:14px;min-height:0}
+.fam img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--ln)}
+.fam div{padding:10px}
+.alb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.alb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.t{font-weight:700;overflow-wrap:anywhere}.tm{font-weight:700;color:var(--br)}
+.done{opacity:.8}.done .t{text-decoration:line-through}
+.bar{height:12px;background:var(--ln);border-radius:6px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--ok)}
+.empty{color:var(--mu);padding:14px;border:2px dashed var(--ln);border-radius:14px;margin-bottom:10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;background:var(--sf);border-top:2px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;color:var(--mu);padding:10px 2px;font-size:16px;min-height:54px}
+nav button[aria-selected="true"]{background:var(--br);color:var(--bi)}
+#ban{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9;background:var(--sun);color:#14212B;border-radius:14px;padding:14px;font-weight:700;font-size:20px;display:none}
+section[hidden],#carebox[hidden],#lock[hidden]{display:none}
+:root{--bg:#E8F3F3;--sf:#fff;--ink:#12262B;--mu:#4A6568;--br:#0E6B72;--bi:#fff;--ln:#D3E3E4;--ok:#2F8A5F;--red:#C62828;--sh:0 6px 18px rgba(14,107,114,.13)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1B1E;--sf:#14282C;--ink:#E8F3F3;--mu:#9BB8BB;--br:#5FC7CF;--bi:#0C1B1E;--ln:#24403F;--ok:#6CCB9F;--red:#FF8A80;--sh:0 6px 18px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0C1B1E;--sf:#14282C;--ink:#E8F3F3;--mu:#9BB8BB;--br:#5FC7CF;--bi:#0C1B1E;--ln:#24403F;--ok:#6CCB9F;--red:#FF8A80;--sh:0 6px 18px rgba(0,0,0,.35)}
+body{background:linear-gradient(180deg,var(--bg),var(--bg)) fixed;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:25px}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0B565C,#2A9AA2);color:#fff;border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:29px;margin:0}
+.hero .mu{color:rgba(255,255,255,.9);margin:2px 0 0}
+.logo{flex:none;width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:30px}
+form,.card{border:0;border-radius:20px;box-shadow:var(--sh);padding:16px}
+input,textarea,select{border-radius:12px;background:var(--bg)}
+button,.btn{border-radius:14px;box-shadow:0 3px 8px rgba(14,107,114,.18)}
+.g{box-shadow:none;border-radius:12px}
+.sos{background:linear-gradient(135deg,#D32F2F,#B71C1C);border-radius:26px;font-size:27px;min-height:104px;box-shadow:0 10px 24px rgba(198,40,40,.35)}
+.card[class*="ty-"]{border-left:8px solid var(--c)}
+.ty-med{--c:#D9506B}.ty-wake{--c:#E5A62B}.ty-meal{--c:#3E9B5F}.ty-appt{--c:#5B6FD6}.ty-routine{--c:#8A63C9}
+.fam{border:0;border-radius:24px;box-shadow:var(--sh)}
+.fam .t{font-size:21px}
+.av{display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:64px;color:#fff;background:linear-gradient(135deg,#2A9AA2,#5B6FD6)}
+.alb img{border-radius:16px;box-shadow:var(--sh)}
+.bar{height:14px;border-radius:7px}.bar i{background:linear-gradient(90deg,#3E9B5F,#7BD39A);transition:width .3s}
+.empty{border-radius:20px;background:var(--sf);text-align:center;padding:22px}
+nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:0;border-radius:26px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:6px}
+nav button{flex-direction:column;gap:2px;font-size:13px;box-shadow:none;border-radius:20px;min-height:58px}
+nav .ic{font-size:22px;line-height:1}
+#ban{border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div id="ban" role="alert"></div>
+<main>
+<header class="hero"><div class="logo" aria-hidden="true">🧠</div><div><h1 id="hello">Hello</h1><p class="mu" id="date"></p></div></header>
+
+<section id="today">
+<div class="card"><div class="row"><div class="grow t" id="prog"></div><button class="g" id="notif">Turn on alerts</button></div><div class="bar" style="margin-top:12px"><i id="pbar" style="width:0"></i></div></div>
+<div id="tl"></div>
+</section>
+
+<section id="family" hidden>
+<h2 style="margin-top:6px">My family</h2><p class="mu">Tap a person to hear who they are.</p>
+<div class="grid" id="fl"></div>
+</section>
+
+<section id="memories" hidden>
+<h2 style="margin-top:6px">My photo album</h2><div class="alb" id="al"></div>
+<h2>My memories, places and events</h2><div id="ml"></div>
+</section>
+
+<section id="sos" hidden>
+<h2 style="margin-top:6px">Need help?</h2>
+<div id="sosbtn"></div>
+<h2>My contacts</h2><div id="cl"></div>
+<div class="card"><h3>Share where I am</h3><p class="mu" id="locq">Your phone will ask permission before it shares your location.</p>
+<div class="row" id="locrow"></div></div>
+</section>
+
+<section id="care" hidden>
+<div id="lock" class="card"><h2 style="margin-top:0">Caregiver area</h2>
+<form id="fpin"><label for="pin">Enter PIN (first time: 1234)</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button>Open</button><div class="mu" id="pinerr"></div></form></div>
+<div id="carebox" hidden>
+<div class="row"><h2 class="grow" style="margin:0">Caregiver dashboard</h2><button class="g" id="lockbtn">Lock</button></div>
+
+<h2>Activity monitor</h2>
+<div id="mon"></div><div id="pend"></div>
+
+<h2>Patient information</h2>
+<form id="fpat"><label for="pname">Patient name</label><input id="pname"><label for="pnote">Notes (health, allergies, doctor)</label><textarea id="pnote" rows="3"></textarea>
+<label for="pnewpin">Change caregiver PIN (4+ digits)</label><input id="pnewpin" inputmode="numeric" autocomplete="off"><button>Save information</button></form>
+
+<h2>Add a reminder</h2>
+<form id="fsch"><label for="st">Type</label><select id="st"><option value="med">Medicine</option><option value="wake">Wake-up</option><option value="meal">Meal</option><option value="appt">Appointment</option><option value="routine">Daily routine</option></select>
+<label for="sn">What</label><input id="sn" required placeholder="Blood pressure pill"><label for="sd">Dose or details</label><input id="sd" placeholder="1 tablet with water"><label for="sm">Time</label><input id="sm" type="time" required><button>Add reminder</button></form>
+<div id="sl"></div>
+
+<h2>Add a family member</h2>
+<form id="ffam"><label for="fn">Name</label><input id="fn" required><label for="fr">Relationship</label><input id="fr" required placeholder="Daughter">
+<label for="fp">Photo</label><input id="fp" type="file" accept="image/*"><div class="row"><button type="button" class="g" data-rec="fam">Record voice introduction</button><span class="mu" id="recfam"></span></div><button>Save family member</button></form>
+<div id="fcl"></div>
+
+<h2>Add a memory, place or event</h2>
+<form id="fmem"><label for="mk">Kind</label><select id="mk"><option>Memory</option><option>Place</option><option>Event</option></select>
+<label for="mt">Title</label><input id="mt" required><label for="mx">Story</label><textarea id="mx" rows="3"></textarea><label for="mp">Photo</label><input id="mp" type="file" accept="image/*"><button>Save memory</button></form>
+<div id="mcl"></div>
+
+<h2>Emergency contacts</h2>
+<form id="fcon"><label for="cn">Name</label><input id="cn" required><label for="cp">Phone number</label><input id="cp" type="tel" required><label><input type="checkbox" id="cc" style="width:auto"> Primary caregiver</label><button>Save contact</button></form>
+<div id="ccl"></div>
+</div>
+</section>
+</main>
+<nav role="tablist">
+<button role="tab" data-t="today" aria-selected="true"><span class="ic">🏠</span>Today</button>
+<button role="tab" data-t="family" aria-selected="false"><span class="ic">👨‍👩‍👧</span>Family</button>
+<button role="tab" data-t="memories" aria-selected="false"><span class="ic">🖼️</span>Memories</button>
+<button role="tab" data-t="sos" aria-selected="false"><span class="ic">🆘</span>Help</button>
+<button role="tab" data-t="care" aria-selected="false"><span class="ic">🩺</span>Caregiver</button>
+</nav>
+<script>
+var S={pat:{name:'',note:'',pin:'1234'},sch:[],log:{},fam:[],mem:[],con:[]},unlocked=false;
+try{var r=localStorage.getItem('mcare2');if(r){var p=JSON.parse(r);if(p&&p.sch)S=p}}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function save(){try{localStorage.setItem('mcare2',JSON.stringify(S))}catch(e){banner('Storage is full. Delete some photos or recordings.')}}
+function dk(d){return(d||new Date()).toLocaleDateString('en-CA')}
+function fmt(t){var a=t.split(':'),h=+a[0];return(h%12||12)+':'+a[1]+(h<12?' AM':' PM')}
+var TY={med:'Medicine',wake:'Wake-up',meal:'Meal',appt:'Appointment',routine:'Routine'};
+var bt;function banner(m){var b=$('ban');b.textContent=m;b.style.display='block';clearTimeout(bt);bt=setTimeout(function(){b.style.display='none'},8000)}
+function say(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+function photo(file,cb){if(!file)return cb('');var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var m=360,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.onerror=function(){cb('')};im.src=fr.result};fr.readAsDataURL(file)}
+function logOf(d){return S.log[d]||(S.log[d]={})}
+function sorted(){return S.sch.slice().sort(function(a,b){return a.time.localeCompare(b.time)})}
+
+var hr=new Date().getHours();$('hello').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(S.pat.name?', '+S.pat.name:'');
+$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+
+function today(){
+  var L=logOf(dk()),l=sorted(),n=l.filter(function(x){return L[x.id]}).length;
+  $('prog').textContent=l.length?n+' of '+l.length+' done today':'No reminders yet';$('pbar').style.width=(l.length?n/l.length*100:0)+'%';
+  $('tl').innerHTML=l.length?l.map(function(x){var d=L[x.id];
+    var st=!d?'<button data-a="do" data-id="'+x.id+'">'+(x.type==='med'?'I took it':'Done')+'</button>':
+      '<span class="t" style="color:var(--ok)">✓ Done</span>'+(x.type==='med'?'<span class="mu">'+(d.ok?'Caregiver confirmed':'Waiting for caregiver')+'</span>':'')+(d.ok?'':'<button class="g" data-a="undo" data-id="'+x.id+'">Undo</button>');
+    return'<div class="card ty-'+x.type+(d?' done':'')+'"><div class="tm">'+fmt(x.time)+' · '+TY[x.type]+'</div><div class="t">'+esc(x.title)+'</div>'+(x.dose?'<div class="mu">'+esc(x.dose)+'</div>':'')+'<div class="row" style="margin-top:8px">'+st+'</div></div>'}).join(''):'<div class="empty">Your caregiver can add medicine, meals and appointments here.</div>';
+}
+function family(){
+  $('fl').innerHTML=S.fam.length?S.fam.map(function(f){return'<button class="fam" data-a="intro" data-id="'+f.id+'">'+(f.photo?'<img src="'+f.photo+'" alt="'+esc(f.name)+'">':'<div class="ph av">'+esc(f.name.charAt(0))+'</div>')+'<div><div class="t">'+esc(f.name)+'</div><div class="mu">'+esc(f.rel)+'</div></div></button>'}).join(''):'<div class="empty" style="grid-column:1/-1">Your caregiver can add family photos here.</div>';
+}
+function mems(){
+  var ph=S.mem.filter(function(m){return m.photo});
+  $('al').innerHTML=ph.map(function(m){return'<img src="'+m.photo+'" alt="'+esc(m.title)+'">'}).join('')||'<div class="empty" style="grid-column:1/-1">No photos yet.</div>';
+  $('ml').innerHTML=S.mem.length?S.mem.map(function(m){return'<div class="card"><div class="mu">'+esc(m.kind)+'</div><div class="t">'+esc(m.title)+'</div>'+(m.text?'<p style="margin:6px 0 0">'+esc(m.text)+'</p>':'')+'</div>'}).join(''):'<div class="empty">Your caregiver can add memories, places and events here.</div>';
+}
+function sos(){
+  var p=S.con.filter(function(c){return c.prim})[0]||S.con[0];
+  $('sosbtn').innerHTML=p?'<a class="btn sos" href="tel:'+esc(p.phone)+'">Call '+esc(p.name)+'</a>':'<div class="empty">No emergency contact yet. Ask your caregiver to add one. In an emergency, call your local emergency number.</div>';
+  $('cl').innerHTML=S.con.map(function(c){return'<div class="card row"><div class="grow"><div class="t">'+esc(c.name)+(c.prim?' (caregiver)':'')+'</div><div class="mu">'+esc(c.phone)+'</div></div><a class="btn" href="tel:'+esc(c.phone)+'">Call</a></div>'}).join('');
+  $('locrow').innerHTML=p?'<button data-a="locask">Share my location</button>':'<span class="mu">Add a contact first.</span>';
+}
+function care(){
+  var l=sorted(),L=logOf(dk()),days=[];
+  for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()-i);var k=dk(d),g=S.log[k]||{},n=l.filter(function(x){return g[x.id]}).length;days.push('<div class="row"><span style="width:92px" class="mu">'+(i?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric'}):'Today')+'</span><div class="bar"><i style="width:'+(l.length?n/l.length*100:0)+'%"></i></div><span class="mu">'+n+'/'+l.length+'</span></div>')}
+  $('mon').innerHTML='<div class="card">'+l.map(function(x){var d=L[x.id];return'<div class="row"><span class="grow">'+fmt(x.time)+' '+esc(x.title)+'</span><span style="color:'+(d?'var(--ok)':'var(--mu)')+'" class="t">'+(d?'✓ '+new Date(d.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Not yet')+'</span></div>'}).join('')+(l.length?'':'<span class="mu">No reminders yet.</span>')+'</div><div class="card"><h3>Last 7 days</h3>'+days.join('')+'</div>';
+  var pd=l.filter(function(x){return x.type==='med'&&L[x.id]&&!L[x.id].ok});
+  $('pend').innerHTML=pd.length?'<div class="card"><h3>Confirm medicine taken</h3>'+pd.map(function(x){return'<div class="row" style="margin-bottom:8px"><span class="grow">'+esc(x.title)+'</span><button class="ok" data-a="conf" data-id="'+x.id+'">Confirm</button></div>'}).join('')+'</div>':'';
+  $('sl').innerHTML=l.map(function(x){return del(fmt(x.time)+' · '+x.title,'sch',x.id)}).join('');
+  $('fcl').innerHTML=S.fam.map(function(x){return del(x.name+' ('+x.rel+')'+(x.voice?' 🔊':''),'fam',x.id)}).join('');
+  $('mcl').innerHTML=S.mem.map(function(x){return del(x.title,'mem',x.id)}).join('');
+  $('ccl').innerHTML=S.con.map(function(x){return del(x.name+' '+x.phone,'con',x.id)}).join('');
+}
+function del(t,k,i){return'<div class="card row"><span class="grow">'+esc(t)+'</span><button class="g" data-a="del" data-k="'+k+'" data-id="'+i+'">Delete</button></div>'}
+function all(){today();family();mems();sos();care()}
+
+var rec,chunks,tmpVoice='',recT;
+document.addEventListener('click',function(e){
+  var rb=e.target.closest('[data-rec]');
+  if(rb){if(rec&&rec.state==='recording'){rec.stop();return}
+    if(!navigator.mediaDevices){$('recfam').textContent='Recording is not available here.';return}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){chunks=[];rec=new MediaRecorder(s);rec.ondataavailable=function(v){chunks.push(v.data)};
+      rec.onstop=function(){clearTimeout(recT);s.getTracks().forEach(function(t){t.stop()});var f=new FileReader();f.onload=function(){tmpVoice=f.result;$('recfam').textContent='Recorded ✓';rb.textContent='Record again'};f.readAsDataURL(new Blob(chunks,{type:rec.mimeType}))};
+      rec.start();rb.textContent='Stop recording';$('recfam').textContent='Recording…';recT=setTimeout(function(){if(rec.state==='recording')rec.stop()},15000)}).catch(function(){$('recfam').textContent='Microphone permission was not given.'});return}
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,i=b.dataset.id;
+  if(a==='do')logOf(dk())[i]={t:Date.now(),ok:false};
+  else if(a==='undo')delete logOf(dk())[i];
+  else if(a==='conf')logOf(dk())[i].ok=true;
+  else if(a==='del'){S[b.dataset.k]=S[b.dataset.k].filter(function(x){return x.id!==i})}
+  else if(a==='intro'){var f=S.fam.filter(function(x){return x.id===i})[0];if(f.voice){new Audio(f.voice).play().catch(function(){say('This is '+f.name+', your '+f.rel.toLowerCase())})}else say('This is '+f.name+', your '+f.rel.toLowerCase()+'.');return}
+  else if(a==='locask'){var p=S.con.filter(function(c){return c.prim})[0]||S.con[0];$('locq').textContent='Share your location with '+p.name+'?';$('locrow').innerHTML='<button class="ok" data-a="locgo">Yes, share</button><button class="g" data-a="locno">No</button>';return}
+  else if(a==='locno'){$('locq').textContent='Your phone will ask permission before it shares your location.';sos();return}
+  else if(a==='locgo'){var q=S.con.filter(function(c){return c.prim})[0]||S.con[0];
+    if(!navigator.geolocation){banner('Location is not available on this device.');return}
+    navigator.geolocation.getCurrentPosition(function(pos){var u='https://maps.google.com/?q='+pos.coords.latitude+','+pos.coords.longitude,m='I need help. My location: '+u;
+      $('locq').innerHTML='Message ready for '+esc(q.name)+'.';$('locrow').innerHTML='<a class="btn" href="sms:'+esc(q.phone)+'?&body='+encodeURIComponent(m)+'">Send message</a>'},function(){banner('Location was not shared.');sos()});return}
+  save();all();
+});
+function pushS(k,o){S[k].push(o);save();all()}
+$('fsch').onsubmit=function(e){e.preventDefault();pushS('sch',{id:uid(),type:$('st').value,title:$('sn').value.trim(),dose:$('sd').value.trim(),time:$('sm').value});this.reset()};
+$('ffam').onsubmit=function(e){e.preventDefault();var f=this;photo($('fp').files[0],function(ph){pushS('fam',{id:uid(),name:$('fn').value.trim(),rel:$('fr').value.trim(),photo:ph,voice:tmpVoice});tmpVoice='';$('recfam').textContent='';f.querySelector('[data-rec]').textContent='Record voice introduction';f.reset()})};
+$('fmem').onsubmit=function(e){e.preventDefault();var f=this;photo($('mp').files[0],function(ph){pushS('mem',{id:uid(),kind:$('mk').value,title:$('mt').value.trim(),text:$('mx').value.trim(),photo:ph});f.reset()})};
+$('fcon').onsubmit=function(e){e.preventDefault();if($('cc').checked)S.con.forEach(function(c){c.prim=false});pushS('con',{id:uid(),name:$('cn').value.trim(),phone:$('cp').value.trim(),prim:$('cc').checked||!S.con.length});this.reset()};
+$('fpat').onsubmit=function(e){e.preventDefault();S.pat.name=$('pname').value.trim();S.pat.note=$('pnote').value;var np=$('pnewpin').value.trim();if(np.length>=4)S.pat.pin=np;$('pnewpin').value='';save();banner('Saved');$('hello').textContent='Hello'+(S.pat.name?', '+S.pat.name:'')};
+$('fpin').onsubmit=function(e){e.preventDefault();if($('pin').value===S.pat.pin){unlocked=true;$('lock').hidden=true;$('carebox').hidden=false;$('pname').value=S.pat.name;$('pnote').value=S.pat.note;$('pin').value='';care()}else $('pinerr').textContent='That PIN is not correct. Try again.'};
+$('lockbtn').onclick=function(){unlocked=false;$('lock').hidden=false;$('carebox').hidden=true;$('pinerr').textContent=''};
+$('notif').onclick=function(){if(window.Notification){Notification.requestPermission().then(function(p){banner(p==='granted'?'Alerts are on while MemoryCare is open.':'Alerts are blocked. In-app alerts still show.')})}else banner('Alerts show inside the app on this device.')};
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.setAttribute('aria-selected',x===b)});['today','family','memories','sos','care'].forEach(function(t){$(t).hidden=t!==b.dataset.t});window.scrollTo(0,0)}});
+var fired={};
+setInterval(function(){var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2),L=logOf(dk());
+  S.sch.forEach(function(x){var k=dk()+x.id+hm;if(x.time===hm&&!fired[k]&&!L[x.id]){fired[k]=1;var m='Time for: '+x.title+(x.dose?' ('+x.dose+')':'');banner(m);say(m);try{if(window.Notification&&Notification.permission==='granted')new Notification('MemoryCare',{body:m})}catch(e){}}})},15000);
+all();
+</script>
+</body>
+</html>
