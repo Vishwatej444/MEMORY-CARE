@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Memory Care",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Memory Care",
+  "start_url": "/",
+  "theme_color": "#1F4E79",
+  "lang": "en"
+}
